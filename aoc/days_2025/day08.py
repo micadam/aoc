@@ -1,5 +1,4 @@
 import functools
-import itertools
 import math
 from typing import Any
 

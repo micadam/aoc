@@ -2,16 +2,18 @@ import argparse
 
 from aoc.days_2022 import DAYS as DAYS_2022
 from aoc.days_2025 import DAYS as DAYS_2025
+from aoc.days_2026 import DAYS as DAYS_2026
 from aoc.util import time_method
 
 DAYS_PER_YEAR = {
     2022: DAYS_2022,
     2025: DAYS_2025,
+    2026: DAYS_2026,
 }
 parser = argparse.ArgumentParser(prog="aoc2022")
 parser.add_argument("day_numbers", type=int, nargs="*")
 parser.add_argument("-p", "--parts", nargs="*", default=[1, 2], type=int)
-parser.add_argument("-y", "--year", default=2025, type=int)
+parser.add_argument("-y", "--year", default=2026, type=int)
 parser.add_argument("-t", "--test_mode", action="store_true")
 
 args = parser.parse_args()

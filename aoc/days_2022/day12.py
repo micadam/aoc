@@ -1,5 +1,4 @@
 from collections import deque
-from typing import Set
 
 from aoc.day import Day
 from aoc.util import get_grid_iter, get_grid_neighbours
@@ -15,11 +14,11 @@ class Day12(Day):
     def part2(self):
         # Both solutions work:
         # Solution 1:
-        return self.__solve(set('E'), set(['S', 'a']), walk_down=True)
+        return self.__solve(set('E'), {'S', 'a'}, walk_down=True)
         # Solution 2:
         # return self.__solve(set(['S', 'a']), set('E'))
 
-    def __solve(self, start_set: Set[str], end_set: Set[str],
+    def __solve(self, start_set: set[str], end_set: set[str],
                 walk_down: bool = False,
                 return_on_first: bool = True):
         Y = len(self.lines)

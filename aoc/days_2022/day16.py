@@ -26,8 +26,7 @@ class Day16(Day):
         for k in vertex_list:
             for i in vertex_list:
                 for j in vertex_list:
-                    if self.costs[i][j] > self.costs[i][k] + self.costs[k][j]:
-                        self.costs[i][j] = self.costs[i][k] + self.costs[k][j]
+                    self.costs[i][j] = min(self.costs[i][j], self.costs[i][k] + self.costs[k][j])
         self.active_valves = frozenset(valve for valve, p
                                        in self.pressure.items() if p)
 
@@ -42,7 +41,7 @@ class Day16(Day):
                        for w in range(2))
                    for a in product(range(2), repeat=len(self.active_valves)))
 
-    @cache
+    @cache  # noqa: B019 - solver instances are short-lived
     def dfs(self,
             T: int,
             active_valves: frozenset,

@@ -1,7 +1,6 @@
 import heapq
 import operator
 from math import lcm
-from typing import List, Tuple
 
 from aoc.day import Day
 
@@ -12,7 +11,7 @@ OPS = {
 
 
 class Monkey:
-    def __init__(self, description: List[str], divide: bool):
+    def __init__(self, description: list[str], divide: bool):
         description = [line.strip() for line in description]
         assert description[0].startswith("Monkey ")
         assert description[1].startswith("Starting items: ")
@@ -37,7 +36,7 @@ class Monkey:
         self.score = 0
         self.divide = divide
 
-    def process(self) -> List[Tuple[int, int]]:
+    def process(self) -> list[tuple[int, int]]:
         to_throw = []
         for item in self.items:
             self.score += 1
@@ -73,7 +72,7 @@ class Day11(Day):
         return self.__monkey_fun(10000, divide=False)
 
     def __monkey_fun(self, num_rounds: int, divide: bool):
-        monkeys: List[Monkey] = []
+        monkeys: list[Monkey] = []
         for i in range(0, len(self.lines), 7):
             monkeys.append(Monkey(self.lines[i:i + 7],
                                   divide=divide))

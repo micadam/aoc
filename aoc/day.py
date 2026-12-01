@@ -1,4 +1,4 @@
-class Day(object):
+class Day:
     def __init__(self, num: int, test: bool) -> None:
         self.num = num
         self.__init_lines(test)

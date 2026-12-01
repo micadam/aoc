@@ -1,5 +1,5 @@
 from operator import add, floordiv, mul, sub
-from typing import Dict, Literal, Optional, Tuple
+from typing import Literal
 
 from aoc.day import Day
 
@@ -18,8 +18,8 @@ RV_CMDS = {
     '=': lambda a, b: a or b,
 }
 
-VALS_TYPE = Dict[str, Optional[int]]
-CMDS_TYPE = Dict[str, Tuple[str, Literal['+', '-', '*', '/'], str]]
+VALS_TYPE = dict[str, int | None]
+CMDS_TYPE = dict[str, tuple[str, Literal['+', '-', '*', '/'], str]]
 
 HUMN = "humn"
 ROOT = "root"
@@ -37,7 +37,7 @@ class Day21(Day):
         vals, cmds = self.__parse_monkeys()
         return self.__find_unk_val(None, ROOT, vals, cmds)
 
-    def __parse_monkeys(self) -> Tuple[VALS_TYPE, CMDS_TYPE]:
+    def __parse_monkeys(self) -> tuple[VALS_TYPE, CMDS_TYPE]:
         vals = {}
         cmds = {}
         for line in self.lines:
@@ -51,7 +51,7 @@ class Day21(Day):
 
     def __get_val(self, monkey: str,
                   vals: VALS_TYPE, cmds: CMDS_TYPE,
-                  accept_humn: bool = True) -> Optional[int]:
+                  accept_humn: bool = True) -> int | None:
         if monkey == HUMN and not accept_humn:
             vals[monkey] = None
             return None
@@ -65,7 +65,7 @@ class Day21(Day):
             vals[monkey] = CMDS[cmd](val1, val2)
         return vals[monkey]
 
-    def __find_unk_val(self, parent_val: Optional[int], monkey: str,
+    def __find_unk_val(self, parent_val: int | None, monkey: str,
                        vals: VALS_TYPE, cmds: CMDS_TYPE) -> int:
         if monkey == HUMN:
             assert parent_val is not None

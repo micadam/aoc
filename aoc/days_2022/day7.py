@@ -1,9 +1,9 @@
 from dataclasses import dataclass
-from typing import Dict, List
+
 from aoc.day import Day
 
 
-class FileSystemObject(object):
+class FileSystemObject:
     @property
     def name(self) -> str:
         return self.name_
@@ -21,10 +21,10 @@ class FileSystemObject(object):
     def __hash__(self) -> int:
         return hash((self.path_prefix, self.name))
 
-    def __eq__(self, __o: object) -> bool:
-        if not isinstance(__o, FileSystemObject):
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, FileSystemObject):
             return False
-        return self.name == __o.name and self.path_prefix == __o.path_prefix
+        return self.name == other.name and self.path_prefix == other.path_prefix
 
     def __repr__(self) -> str:
         return f"{self.path_prefix}/{self.name}"
@@ -46,7 +46,7 @@ class File(FileSystemObject):
 class Directory(FileSystemObject):
     def __init__(self, name: str, path_prefix: str) -> None:
         self.name_ = name
-        self.children: Dict[str, FileSystemObject] = {}
+        self.children: dict[str, FileSystemObject] = {}
         self.path_prefix_ = path_prefix
 
     def add_child(self, object: FileSystemObject):
@@ -93,7 +93,7 @@ class Day7(Day):
 
     def __construct_filesystem(self) -> FileSystemObject:
         assert self.lines[0] == "$ cd /"
-        dir_stack: List[Directory] = []
+        dir_stack: list[Directory] = []
         root = Directory("/", "")
         current_dir = root
         path_prefix = None

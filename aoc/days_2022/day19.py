@@ -1,6 +1,6 @@
+import math
 from dataclasses import dataclass
 from functools import cache
-import math
 
 from aoc.day import Day
 
@@ -51,7 +51,7 @@ class Day19(Day):
             ans *= self.__get_max_geode(32, blueprint)
         return ans
 
-    @cache
+    @cache  # noqa: B019 - solver instances are short-lived
     def __get_max_geode(self, T: int, blueprint: Blueprint,
                         ore: int = 0, clay: int = 0, obs: int = 0,
                         ore_r: int = 1, clay_r: int = 0, obs_r: int = 0):

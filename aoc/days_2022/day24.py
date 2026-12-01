@@ -1,7 +1,6 @@
 from collections import deque
 from functools import cache
 from math import lcm
-from typing import Deque, Tuple
 
 from aoc.day import Day
 
@@ -35,7 +34,7 @@ class Day24(Day):
                          if k.real == 0 and v == '.')
         end_pos = next(k for k, v in self.grid.items()
                        if k.real == self.max_row and v == '.')
-        q: Deque[Tuple[complex, int, int]] = deque([(start_pos, 0, 0)])
+        q: deque[tuple[complex, int, int]] = deque([(start_pos, 0, 0)])
         visited = set(q)
         while q:
             pos, t, points = q.popleft()
@@ -61,7 +60,7 @@ class Day24(Day):
                 grid[row + col * 1j] = c
         return grid
 
-    @cache
+    @cache  # noqa: B019 - solver instances are short-lived
     def __safe_at_time(self, pos, t):
         # Assume no blizzards ever enter the top and bottom rows.
         # This is true for both the test input and my input

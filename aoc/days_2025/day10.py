@@ -1,7 +1,8 @@
 from collections import deque
-from scipy import optimize
 
 import numpy as np
+from scipy import optimize
+
 from aoc.day import Day
 
 
@@ -34,11 +35,11 @@ class Day10(Day):
     def min_presses(self, line: str) -> int:
         final_state, line = line.split(maxsplit=1)
         final_state = tuple(
-            True if c == "#" else False for c in final_state.strip("[]")
+            c == "#" for c in final_state.strip("[]")
         )
 
         buttons = [
-            set(int(segment) for segment in button.strip("()").split(","))
+            {int(segment) for segment in button.strip("()").split(",")}
             for button in line.split()[:-1]
         ]
 
@@ -54,7 +55,7 @@ class Day10(Day):
         buttons, joltages = line.rsplit(maxsplit=1)
 
         buttons = [
-            set(int(segment) for segment in button.strip("()").split(","))
+            {int(segment) for segment in button.strip("()").split(",")}
             for button in line.split()[:-1]
         ]
         joltages = [int(joltage) for joltage in joltages.strip("{}").split(",")]

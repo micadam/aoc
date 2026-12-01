@@ -1,5 +1,6 @@
-from collections import defaultdict, deque
 import functools
+from collections import deque
+
 from aoc.day import Day
 
 PATHS = {}
@@ -39,7 +40,7 @@ class Day11(Day):
                 ans += 1
                 continue
             for next in paths[current]:
-                q.append((next))
+                q.append(next)
         return ans
 
     def part2(self):

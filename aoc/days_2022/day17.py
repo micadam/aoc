@@ -1,6 +1,5 @@
 from aoc.day import Day
 
-
 TETROMINOS = [
     [
         "####",
@@ -81,7 +80,7 @@ class Day17(Day):
                 new_x = x + (-1 if wind == "<" else 1)
                 # Move sidedays
                 if 0 <= new_x <= len(room[0]) - my_w:
-                    col_range = range(0, my_w) if wind == "<" \
+                    col_range = range(my_w) if wind == "<" \
                         else range(my_w - 1, -1, -1)
                     ok = True
                     for dy in range(my_h):

@@ -1,4 +1,4 @@
-from typing import List, Tuple
+
 from aoc.day import Day
 
 
@@ -29,7 +29,7 @@ class Day5(Day):
 
         return "".join(s[-1] for s in stacks)
 
-    def __get_stacks(self) -> Tuple[List[List[str]], int]:
+    def __get_stacks(self) -> tuple[list[list[str]], int]:
         bottom_idx = 0
         while self.lines[bottom_idx]:
             bottom_idx += 1
@@ -46,7 +46,7 @@ class Day5(Day):
                 stack_idx += 1
         return stacks, bottom_idx
 
-    def __parse_instruction(self, instruction: str) -> Tuple[int, int, int]:
+    def __parse_instruction(self, instruction: str) -> tuple[int, int, int]:
         segments = instruction.split()
         amount = int(segments[1])
         fro = int(segments[3]) - 1

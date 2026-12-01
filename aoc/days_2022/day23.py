@@ -1,5 +1,4 @@
 from collections import defaultdict
-from typing import Set
 
 from aoc.day import Day
 
@@ -18,10 +17,8 @@ class Day23(Day):
 
     def part1(self):
         elves = self.__parse()
-        offset = 0
-        for _ in range(10):
+        for offset in range(10):
             elves = self.__step(elves, offset)
-            offset += 1
         min_row = int(min(i.real for i in elves))
         max_row = int(max(i.real for i in elves))
         min_col = int(min(i.imag for i in elves))
@@ -41,11 +38,11 @@ class Day23(Day):
             i += 1
         return i
 
-    def __parse(self) -> Set[complex]:
-        return set(i + j*1j for i, line in enumerate(self.lines)
-                   for j, c in enumerate(line) if c == '#')
+    def __parse(self) -> set[complex]:
+        return {i + j*1j for i, line in enumerate(self.lines)
+                for j, c in enumerate(line) if c == '#'}
 
-    def __step(self, elves: Set[complex], offset: int) -> Set[complex]:
+    def __step(self, elves: set[complex], offset: int) -> set[complex]:
         new_elves = set()
         proposed = defaultdict(int)
         moves = {}

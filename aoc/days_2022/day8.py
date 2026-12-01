@@ -1,4 +1,4 @@
-from typing import List
+
 from aoc.day import Day
 from aoc.util import get_grid_iter
 
@@ -21,7 +21,7 @@ class Day8(Day):
         return sum(elt for row in vis_grid for elt in row if elt)
 
     def __fill_vis_grid(self,
-                        grid: List[List[int]], vis_grid: List[List[bool]],
+                        grid: list[list[int]], vis_grid: list[list[bool]],
                         Y: int, X: int, row_first: bool,
                         reverse_Y: bool = False,
                         reverse_X: bool = False) -> None:
@@ -48,7 +48,7 @@ class Day8(Day):
         return max(score for row in scores for score in row)
 
     def __update_vis_scores(self,
-                            grid: List[List[int]], scores: List[List[int]],
+                            grid: list[list[int]], scores: list[list[int]],
                             Y: int, X: int,
                             row_first: bool,
                             reverse_Y: bool = False,

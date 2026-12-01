@@ -21,7 +21,7 @@ class Day9(Day):
 
     def __simulate(self, length):
         commands = map(str.split, self.lines)
-        positions = set([Pos(0, 0)])
+        positions = {Pos(0, 0)}
 
         rope = [Pos(0, 0) for _ in range(length)]
         for dir, amt in commands:

@@ -1,5 +1,4 @@
 from math import floor, log
-from typing import List, Literal
 
 from aoc.day import Day
 

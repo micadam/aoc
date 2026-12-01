@@ -1,4 +1,3 @@
-from typing import Dict, Type
 
 from aoc.day import Day
 
@@ -15,7 +14,7 @@ from .day10 import Day10
 from .day11 import Day11
 from .day12 import Day12
 
-DAYS: Dict[int, Type[Day]] = {
+DAYS: dict[int, type[Day]] = {
     1: Day1,
     2: Day2,
     3: Day3,

@@ -1,8 +1,7 @@
-from typing import List, Tuple
+
 from aoc.day import Day
 
-
-NUMS_TYPE = List[Tuple[int, int]]
+NUMS_TYPE = list[tuple[int, int]]
 
 
 class Day20(Day):

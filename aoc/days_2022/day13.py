@@ -1,11 +1,11 @@
 from functools import cmp_to_key
-from typing import List, Literal, Union
+from typing import Literal
 
 from aoc.day import Day
 
 
 class Signal:
-    def __init__(self, line: Union[str, List]):
+    def __init__(self, line: str | list):
         if isinstance(line, list):
             self.items = line
             return
@@ -34,10 +34,10 @@ class Signal:
             item_end += 1
         assert item_start == item_end == len(items_raw) + 1
 
-    def __eq__(self, __o: object) -> bool:
-        if not isinstance(__o, Signal):
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Signal):
             return False
-        return self.items == __o.items
+        return self.items == other.items
 
     def __repr__(self) -> str:
         return f"S{self.items}"

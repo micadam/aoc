@@ -1,17 +1,18 @@
 from collections import defaultdict
-from typing import Dict, List, Literal
+from typing import Literal
+
 from aoc.day import Day
 
 FACE = Literal['U', 'D', 'L', 'R', 'F', 'B']
 DIR = Literal['U', 'D', 'L', 'R']
 
-DPOS: Dict[DIR, complex] = {'U': -1, 'R': 1j, 'D': 1, 'L': -1j}
-CW: Dict[DIR, DIR] = {'U': 'R', 'R': 'D', 'D': 'L', 'L': 'U'}
-CCW: Dict[DIR, DIR] = {v: k for k, v in CW.items()}
-OPPOSITE: Dict[DIR, DIR] = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
-COMPATIBLE: Dict[DIR, DIR] = {'U': 'R', 'R': 'U', 'D': 'L', 'L': 'D'}
-DIR_VAL: Dict[DIR, int] = {'U': 3, 'R': 0, 'D': 1, 'L': 2}
-CW_SIDE: Dict[FACE, Dict[FACE, FACE]] = {
+DPOS: dict[DIR, complex] = {'U': -1, 'R': 1j, 'D': 1, 'L': -1j}
+CW: dict[DIR, DIR] = {'U': 'R', 'R': 'D', 'D': 'L', 'L': 'U'}
+CCW: dict[DIR, DIR] = {v: k for k, v in CW.items()}
+OPPOSITE: dict[DIR, DIR] = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
+COMPATIBLE: dict[DIR, DIR] = {'U': 'R', 'R': 'U', 'D': 'L', 'L': 'D'}
+DIR_VAL: dict[DIR, int] = {'U': 3, 'R': 0, 'D': 1, 'L': 2}
+CW_SIDE: dict[FACE, dict[FACE, FACE]] = {
     'F': {'L': 'U', 'U': 'R', 'R': 'D', 'D': 'L'},
     'B': {'L': 'D', 'D': 'R', 'R': 'U', 'U': 'L'},
     'L': {'B': 'U', 'U': 'F', 'F': 'D', 'D': 'B'},
@@ -87,14 +88,14 @@ class Day22(Day):
         # Front, Back, Up, Down, Left, Right
         face = 'F'
         # Each side defined by its top-left corner
-        face_corners: Dict[FACE, complex] = {face: pos}
+        face_corners: dict[FACE, complex] = {face: pos}
         # What face is from key 1 in direction key 2
-        connections: Dict[FACE, Dict[DIR, FACE]] = defaultdict(dict)
+        connections: dict[FACE, dict[DIR, FACE]] = defaultdict(dict)
         connections[face] = {'U': 'U', 'D': 'D', 'L': 'L', 'R': 'R'}
         # Where we're facing if we go to key 1 from key 2
-        new_dirs: Dict[FACE, Dict[FACE, DIR]] = defaultdict(dict)
+        new_dirs: dict[FACE, dict[FACE, DIR]] = defaultdict(dict)
         new_dirs[face] = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
-        to_expand: List[FACE] = [face]
+        to_expand: list[FACE] = [face]
         """
         This is the general cube folding algorithm.
         It works as follows:
