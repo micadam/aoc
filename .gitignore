@@ -1,2 +1,3 @@
 in/*
 **/__pycache__
+.session

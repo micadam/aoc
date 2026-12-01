@@ -3,6 +3,7 @@ import argparse
 from aoc.days_2022 import DAYS as DAYS_2022
 from aoc.days_2025 import DAYS as DAYS_2025
 from aoc.days_2026 import DAYS as DAYS_2026
+from aoc.fetch import fetch_missing_inputs
 from aoc.util import time_method
 
 DAYS_PER_YEAR = {
@@ -15,6 +16,9 @@ parser.add_argument("day_numbers", type=int, nargs="*")
 parser.add_argument("-p", "--parts", nargs="*", default=[1, 2], type=int)
 parser.add_argument("-y", "--year", default=2026, type=int)
 parser.add_argument("-t", "--test_mode", action="store_true")
+parser.add_argument(
+    "--fetch-only", action="store_true", help="only download missing inputs"
+)
 
 args = parser.parse_args()
 
@@ -26,6 +30,10 @@ else:
 for day_number in day_numbers:
     if day_number not in DAYS_PER_YEAR[args.year]:
         raise ValueError(f"Day {day_number} does not exist for year {[args.year]}!")
+
+if args.fetch_only:
+    fetch_missing_inputs(args.year, day_numbers)
+    raise SystemExit
 
 test = args.test_mode
 for day_number in day_numbers:
