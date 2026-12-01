@@ -1,0 +1,12 @@
+#!/bin/sh
+# Block the commit if ruff reports any warnings.
+root="$(git rev-parse --show-toplevel)"
+ruff="$root/venv/bin/ruff"
+if [ ! -x "$ruff" ]; then
+    echo "pre-commit: ruff not found at $ruff (run: venv/bin/pip install ruff)" >&2
+    exit 1
+fi
+if ! "$ruff" check "$root"; then
+    echo "pre-commit: ruff found warnings, commit aborted (bypass with --no-verify)" >&2
+    exit 1
+fi

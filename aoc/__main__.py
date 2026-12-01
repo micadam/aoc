@@ -40,9 +40,12 @@ for day_number in day_numbers:
     day = DAYS_PER_YEAR[args.year][day_number](test)  # type: ignore
 
     print(f"Running day {day_number}.")
-    if 1 in args.parts:
-        ans, t = time_method(day.part1)
-        print(f"Part 1: {ans}, took {t:.5f} s")
-    if 2 in args.parts:
-        ans, t = time_method(day.part2)
-        print(f"Part 2: {ans}, took {t:.5f} s")
+    for part in (1, 2):
+        if part not in args.parts:
+            continue
+        try:
+            ans, t = time_method(getattr(day, f"part{part}"))
+        except NotImplementedError:
+            print(f"Part {part}: not implemented yet")
+            continue
+        print(f"Part {part}: {ans}, took {t:.5f} s")
