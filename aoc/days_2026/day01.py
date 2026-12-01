@@ -1,5 +1,5 @@
+import math
 from collections import Counter
-from functools import reduce
 
 from aoc.day import Day
 
@@ -10,10 +10,10 @@ class Day1(Day):
 
     def part1(self):
         ints = [int(x) for x in self.lines]
-        xs = [x for x, y in Counter(ints).most_common(3)]
-        return reduce(lambda x, r: x * r, xs)
+        xs = [x for x, _ in Counter(ints).most_common(3)]
+        return math.prod(xs)
 
     def part2(self):
         ints = [int(x) for x in self.lines]
-        xs = [x for x, y in Counter(ints).most_common()[::-1][:3]]
-        return reduce(lambda x, r: x * r, xs)
+        xs = [x for x, _ in Counter(ints).most_common()[-3:]]
+        return math.prod(xs)
