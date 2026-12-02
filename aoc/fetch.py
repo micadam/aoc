@@ -51,7 +51,9 @@ def fetch_input(year: int, day: int, dest: Path) -> None:
         with urllib.request.urlopen(request, timeout=30) as response:
             data = response.read()
     except urllib.error.HTTPError as e:
-        hint = " (session token missing or expired?)" if e.code in (400, 401, 500) else ""
+        hint = (
+            " (session token missing or expired?)" if e.code in (400, 401, 500) else ""
+        )
         raise FetchError(f"HTTP {e.code} fetching {year} day {day}{hint}") from None
     except urllib.error.URLError as e:
         raise FetchError(f"Could not reach adventofcode.com: {e.reason}") from None
