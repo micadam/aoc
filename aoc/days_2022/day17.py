@@ -21,10 +21,7 @@ TETROMINOS = [
         "#",
         "#",
     ],
-    [
-        "##",
-        "##"
-    ]
+    ["##", "##"],
 ]
 
 
@@ -54,8 +51,7 @@ class Day17(Day):
         height += self.__simulate(rocks, rock_offset, jet_offset)
         return height
 
-    def __simulate(self, num_rocks: int,
-                   rock_offset: int = 0, jet_offset: int = 0):
+    def __simulate(self, num_rocks: int, rock_offset: int = 0, jet_offset: int = 0):
         jet = self.lines[0]
         stopped = False
         max_y = -1
@@ -68,8 +64,7 @@ class Day17(Day):
             x = 2
             y = max_y + 4
             if len(room) < y + my_h:
-                room.extend(list(".......")
-                            for _ in range(y + my_h - len(room)))
+                room.extend(list(".......") for _ in range(y + my_h - len(room)))
             stopped = False
             while not stopped:
                 step += 1
@@ -80,8 +75,7 @@ class Day17(Day):
                 new_x = x + (-1 if wind == "<" else 1)
                 # Move sidedays
                 if 0 <= new_x <= len(room[0]) - my_w:
-                    col_range = range(my_w) if wind == "<" \
-                        else range(my_w - 1, -1, -1)
+                    col_range = range(my_w) if wind == "<" else range(my_w - 1, -1, -1)
                     ok = True
                     for dy in range(my_h):
                         if y + dy >= len(room):
@@ -89,8 +83,10 @@ class Day17(Day):
                         if not ok:
                             break
                         for dx in col_range:
-                            if tetromino[dy][dx] == "#" \
-                                    and room[y + dy][new_x + dx] == "#":
+                            if (
+                                tetromino[dy][dx] == "#"
+                                and room[y + dy][new_x + dx] == "#"
+                            ):
                                 ok = False
                                 break
                     if ok:
@@ -105,8 +101,10 @@ class Day17(Day):
                         if not ok:
                             break
                         for dx in range(my_w):
-                            if tetromino[dy][dx] == "#" \
-                                    and room[new_y + dy][x + dx] == "#":
+                            if (
+                                tetromino[dy][dx] == "#"
+                                and room[new_y + dy][x + dx] == "#"
+                            ):
                                 ok = False
                                 break
                     if ok:
@@ -116,6 +114,5 @@ class Day17(Day):
                 for dx in range(my_w):
                     if tetromino[dy][dx] == "#":
                         room[y + dy][x + dx] = "#"
-            max_y = next(dy for dy in range(len(room) - 1, -1, -1)
-                         if "#" in room[dy])
+            max_y = next(dy for dy in range(len(room) - 1, -1, -1) if "#" in room[dy])
         return max_y + 1

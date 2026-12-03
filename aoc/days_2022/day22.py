@@ -3,22 +3,22 @@ from typing import Literal
 
 from aoc.day import Day
 
-FACE = Literal['U', 'D', 'L', 'R', 'F', 'B']
-DIR = Literal['U', 'D', 'L', 'R']
+FACE = Literal["U", "D", "L", "R", "F", "B"]
+DIR = Literal["U", "D", "L", "R"]
 
-DPOS: dict[DIR, complex] = {'U': -1, 'R': 1j, 'D': 1, 'L': -1j}
-CW: dict[DIR, DIR] = {'U': 'R', 'R': 'D', 'D': 'L', 'L': 'U'}
+DPOS: dict[DIR, complex] = {"U": -1, "R": 1j, "D": 1, "L": -1j}
+CW: dict[DIR, DIR] = {"U": "R", "R": "D", "D": "L", "L": "U"}
 CCW: dict[DIR, DIR] = {v: k for k, v in CW.items()}
-OPPOSITE: dict[DIR, DIR] = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
-COMPATIBLE: dict[DIR, DIR] = {'U': 'R', 'R': 'U', 'D': 'L', 'L': 'D'}
-DIR_VAL: dict[DIR, int] = {'U': 3, 'R': 0, 'D': 1, 'L': 2}
+OPPOSITE: dict[DIR, DIR] = {"U": "D", "D": "U", "L": "R", "R": "L"}
+COMPATIBLE: dict[DIR, DIR] = {"U": "R", "R": "U", "D": "L", "L": "D"}
+DIR_VAL: dict[DIR, int] = {"U": 3, "R": 0, "D": 1, "L": 2}
 CW_SIDE: dict[FACE, dict[FACE, FACE]] = {
-    'F': {'L': 'U', 'U': 'R', 'R': 'D', 'D': 'L'},
-    'B': {'L': 'D', 'D': 'R', 'R': 'U', 'U': 'L'},
-    'L': {'B': 'U', 'U': 'F', 'F': 'D', 'D': 'B'},
-    'R': {'B': 'D', 'D': 'F', 'F': 'U', 'U': 'B'},
-    'U': {'L': 'B', 'B': 'R', 'R': 'F', 'F': 'L'},
-    'D': {'L': 'F', 'F': 'R', 'R': 'B', 'B': 'L'},
+    "F": {"L": "U", "U": "R", "R": "D", "D": "L"},
+    "B": {"L": "D", "D": "R", "R": "U", "U": "L"},
+    "L": {"B": "U", "U": "F", "F": "D", "D": "B"},
+    "R": {"B": "D", "D": "F", "F": "U", "U": "B"},
+    "U": {"L": "B", "B": "R", "R": "F", "F": "L"},
+    "D": {"L": "F", "F": "R", "R": "B", "B": "L"},
 }
 
 
@@ -37,11 +37,12 @@ class Day22(Day):
             for row in range(1, max_row + 1):
                 for col in range(1, max_col + 1):
                     pos = row + col * 1j
-                    succ[pos] = self.__get_successor(pos, succ, dpos,
-                                                     grid, max_row, max_col)
+                    succ[pos] = self.__get_successor(
+                        pos, succ, dpos, grid, max_row, max_col
+                    )
             successors[dir] = succ
-        dir = 'R'
-        pos = successors['R'][1 + 1j]
+        dir = "R"
+        pos = successors["R"][1 + 1j]
         code = self.lines[-1] + "X"
         val = 0
         for c in code:
@@ -52,13 +53,13 @@ class Day22(Day):
             for _ in range(val):
                 new_pos = successors[dir][pos]
                 assert new_pos in grid
-                if grid[new_pos] == '#':
+                if grid[new_pos] == "#":
                     break
                 pos = new_pos
             val = 0
-            if c == 'L':
+            if c == "L":
                 dir = CCW[dir]
-            elif c == 'R':
+            elif c == "R":
                 dir = CW[dir]
         return 1000 * pos.real + 4 * pos.imag + DIR_VAL[dir]
 
@@ -76,25 +77,25 @@ class Day22(Day):
             if new_pos in grid:
                 succ[pos] = new_pos
             else:
-                succ[pos] = self.__get_successor(new_pos, succ, dpos,
-                                                 grid, max_row, max_col)
+                succ[pos] = self.__get_successor(
+                    new_pos, succ, dpos, grid, max_row, max_col
+                )
         return succ[pos]
 
     def part2(self):
         grid = self.__get_grid()
         side_len = 4 if self.test else 50
-        pos = min((i for i in grid if i.real == 1),
-                  key=lambda i: i.imag)
+        pos = min((i for i in grid if i.real == 1), key=lambda i: i.imag)
         # Front, Back, Up, Down, Left, Right
-        face = 'F'
+        face = "F"
         # Each side defined by its top-left corner
         face_corners: dict[FACE, complex] = {face: pos}
         # What face is from key 1 in direction key 2
         connections: dict[FACE, dict[DIR, FACE]] = defaultdict(dict)
-        connections[face] = {'U': 'U', 'D': 'D', 'L': 'L', 'R': 'R'}
+        connections[face] = {"U": "U", "D": "D", "L": "L", "R": "R"}
         # Where we're facing if we go to key 1 from key 2
         new_dirs: dict[FACE, dict[FACE, DIR]] = defaultdict(dict)
-        new_dirs[face] = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
+        new_dirs[face] = {"U": "D", "D": "U", "L": "R", "R": "L"}
         to_expand: list[FACE] = [face]
         """
         This is the general cube folding algorithm.
@@ -145,8 +146,8 @@ class Day22(Day):
         assert len(face_corners) == 6
         assert all(len(connections[face]) == 4 for face in face_corners)
         code = self.lines[-1] + "X"
-        dir = 'R'
-        face = 'F'
+        dir = "R"
+        face = "F"
         pos = face_corners[face]
         val = 0
         for c in code:
@@ -158,27 +159,29 @@ class Day22(Day):
                 new_pos_relative = new_pos - face_corners[face]
                 new_face = new_dir = sig_val = None
                 if new_pos_relative.real < 0:
-                    new_face = connections[face]['U']
+                    new_face = connections[face]["U"]
                     sig_val = new_pos_relative.imag
                 elif new_pos_relative.real >= side_len:
-                    new_face = connections[face]['D']
+                    new_face = connections[face]["D"]
                     sig_val = new_pos_relative.imag
                 elif new_pos_relative.imag < 0:
-                    new_face = connections[face]['L']
+                    new_face = connections[face]["L"]
                     sig_val = new_pos_relative.real
                 elif new_pos_relative.imag >= side_len:
-                    new_face = connections[face]['R']
+                    new_face = connections[face]["R"]
                     sig_val = new_pos_relative.real
                 if new_face and sig_val is not None:
                     new_dir = new_dirs[new_face][face]
                     if new_dir not in (dir, COMPATIBLE[dir]):
                         sig_val = side_len - 1 - sig_val
                     new_pos_relative: complex = {
-                        'U': side_len - 1 + sig_val * 1j,
-                        'R': sig_val, 'D': sig_val * 1j,
-                        'L': sig_val + (side_len - 1) * 1j}[new_dir]
+                        "U": side_len - 1 + sig_val * 1j,
+                        "R": sig_val,
+                        "D": sig_val * 1j,
+                        "L": sig_val + (side_len - 1) * 1j,
+                    }[new_dir]
                     new_pos = face_corners[new_face] + new_pos_relative
-                if grid[new_pos] == '#':
+                if grid[new_pos] == "#":
                     break
                 pos = new_pos
                 if new_face is not None:
@@ -186,9 +189,9 @@ class Day22(Day):
                     face = new_face
                     dir = new_dir
             val = 0
-            if c == 'L':
+            if c == "L":
                 dir = CCW[dir]
-            elif c == 'R':
+            elif c == "R":
                 dir = CW[dir]
         return 1000 * pos.real + 4 * pos.imag + DIR_VAL[dir]
 
@@ -196,6 +199,6 @@ class Day22(Day):
         grid = {}
         for row, line in enumerate(self.lines[:-2], 1):
             for col, c in enumerate(line, 1):
-                if c != ' ':
+                if c != " ":
                     grid[row + col * 1j] = c
         return grid

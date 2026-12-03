@@ -1,4 +1,3 @@
-
 from aoc.day import Day
 from aoc.util import get_grid_iter
 
@@ -20,14 +19,24 @@ class Day8(Day):
         self.__fill_vis_grid(grid, vis_grid, Y, X, False, reverse_Y=True)
         return sum(elt for row in vis_grid for elt in row if elt)
 
-    def __fill_vis_grid(self,
-                        grid: list[list[int]], vis_grid: list[list[bool]],
-                        Y: int, X: int, row_first: bool,
-                        reverse_Y: bool = False,
-                        reverse_X: bool = False) -> None:
-        for y, x in get_grid_iter(Y, X, row_first,
-                                  reverse_Y=reverse_Y, reverse_X=reverse_X,
-                                  new_loop_handler=self.__reset_ma):
+    def __fill_vis_grid(
+        self,
+        grid: list[list[int]],
+        vis_grid: list[list[bool]],
+        Y: int,
+        X: int,
+        row_first: bool,
+        reverse_Y: bool = False,
+        reverse_X: bool = False,
+    ) -> None:
+        for y, x in get_grid_iter(
+            Y,
+            X,
+            row_first,
+            reverse_Y=reverse_Y,
+            reverse_X=reverse_X,
+            new_loop_handler=self.__reset_ma,
+        ):
             elt = grid[y][x]
             if elt > self.ma:
                 self.ma = elt
@@ -47,19 +56,31 @@ class Day8(Day):
         self.__update_vis_scores(grid, scores, Y, X, False, reverse_Y=True)
         return max(score for row in scores for score in row)
 
-    def __update_vis_scores(self,
-                            grid: list[list[int]], scores: list[list[int]],
-                            Y: int, X: int,
-                            row_first: bool,
-                            reverse_Y: bool = False,
-                            reverse_X: bool = False) -> None:
-        first_idx = 0 \
-            if (row_first and not reverse_X) \
-            or (not row_first and not reverse_Y) \
-            else X - 1 if (row_first and reverse_X) else Y - 1
-        for y, x in get_grid_iter(Y, X, row_first,
-                                  reverse_Y=reverse_Y, reverse_X=reverse_X,
-                                  new_loop_handler=self.__reset_height_idx):
+    def __update_vis_scores(
+        self,
+        grid: list[list[int]],
+        scores: list[list[int]],
+        Y: int,
+        X: int,
+        row_first: bool,
+        reverse_Y: bool = False,
+        reverse_X: bool = False,
+    ) -> None:
+        first_idx = (
+            0
+            if (row_first and not reverse_X) or (not row_first and not reverse_Y)
+            else X - 1
+            if (row_first and reverse_X)
+            else Y - 1
+        )
+        for y, x in get_grid_iter(
+            Y,
+            X,
+            row_first,
+            reverse_Y=reverse_Y,
+            reverse_X=reverse_X,
+            new_loop_handler=self.__reset_height_idx,
+        ):
             elt = grid[y][x]
             idx = x if row_first else y
             scores[y][x] *= abs(self.height_idx.get(elt, first_idx) - idx)

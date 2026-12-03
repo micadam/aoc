@@ -16,8 +16,7 @@ class Signal:
         while item_end <= len(items_raw):
             if item_end == len(items_raw) and depth > 0:
                 raise ValueError("Unclosed bracket.")
-            if item_end == len(items_raw) \
-                    or items_raw[item_end] == ',' and depth == 0:
+            if item_end == len(items_raw) or items_raw[item_end] == "," and depth == 0:
                 item_raw = items_raw[item_start:item_end]
                 item_start = item_end = item_end + 1
                 if item_raw.isdigit():
@@ -27,9 +26,9 @@ class Signal:
                 else:
                     self.items.append(Signal(item_raw))
                 continue
-            elif items_raw[item_end] == '[':
+            elif items_raw[item_end] == "[":
                 depth += 1
-            elif items_raw[item_end] == ']':
+            elif items_raw[item_end] == "]":
                 depth -= 1
             item_end += 1
         assert item_start == item_end == len(items_raw) + 1
@@ -49,9 +48,7 @@ def cmp(ll, rr) -> Literal[-1, 0, 1]:
     l_is_signal = isinstance(ll, Signal)
     r_is_signal = isinstance(rr, Signal)
     if not l_is_signal and not r_is_signal:
-        return -1 if ll < rr \
-            else 1 if ll > rr \
-            else 0
+        return -1 if ll < rr else 1 if ll > rr else 0
     if not l_is_signal:
         ll = Signal([ll])
     if not r_is_signal:
@@ -90,10 +87,7 @@ class Day13(Day):
                 continue
             signals.append(Signal(line))
         signals.sort(key=cmp_to_key(cmp))
-        dividers = [
-            Signal("[[2]]"),
-            Signal("[[6]]")
-        ]
+        dividers = [Signal("[[2]]"), Signal("[[6]]")]
         ans = 1
         for divider in dividers:
             i = 0

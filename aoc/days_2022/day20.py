@@ -1,4 +1,3 @@
-
 from aoc.day import Day
 
 NUMS_TYPE = list[tuple[int, int]]
@@ -26,13 +25,11 @@ class Day20(Day):
         for i in range(len(nums)):
             idx = next(j for j, (k, _) in enumerate(nums) if k == i)
             num = nums[idx]
-            nums = nums[:idx] + nums[idx + 1:]
+            nums = nums[:idx] + nums[idx + 1 :]
             new_idx = (idx + num[1]) % len(nums)
             nums = nums[:new_idx] + [num] + nums[new_idx:]
         return nums
 
     def __get_answer(self, nums: NUMS_TYPE) -> int:
         zero_idx = next(j for j, (_, e) in enumerate(nums) if e == 0)
-        return sum(nums[(zero_idx + idx) % len(nums)][1] for idx in [1000,
-                                                                     2000,
-                                                                     3000])
+        return sum(nums[(zero_idx + idx) % len(nums)][1] for idx in [1000, 2000, 3000])

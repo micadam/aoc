@@ -21,7 +21,8 @@ class Day8(Day):
 
     def part1(self):
         boxes: list[tuple[int, int, int]] = [
-            tuple(int(x) for x in line.split(",")) for line in self.lines  # type: ignore
+            tuple(int(x) for x in line.split(","))
+            for line in self.lines  # type: ignore
         ]
         closest_pairs = sorted(
             [(i, j) for i in range(len(boxes)) for j in range(i + 1, len(boxes))],
@@ -43,7 +44,8 @@ class Day8(Day):
 
     def part2(self):
         boxes: list[tuple[int, int, int]] = [
-            tuple(int(x) for x in line.split(",")) for line in self.lines  # type: ignore
+            tuple(int(x) for x in line.split(","))
+            for line in self.lines  # type: ignore
         ]
         closest_pairs = sorted(
             [(i, j) for i in range(len(boxes)) for j in range(i + 1, len(boxes))],

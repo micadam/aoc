@@ -1,4 +1,3 @@
-
 from aoc.day import Day
 
 
@@ -9,7 +8,7 @@ class Day5(Day):
     def part1(self):
         stacks, bottom_idx = self.__get_stacks()
 
-        for line in self.lines[bottom_idx + 1:]:
+        for line in self.lines[bottom_idx + 1 :]:
             amount, fro, to = self.__parse_instruction(line)
 
             for _ in range(amount):
@@ -20,7 +19,7 @@ class Day5(Day):
     def part2(self):
         stacks, bottom_idx = self.__get_stacks()
 
-        for line in self.lines[bottom_idx + 1:]:
+        for line in self.lines[bottom_idx + 1 :]:
             amount, fro, to = self.__parse_instruction(line)
 
             stacks[to].extend(stacks[fro][-amount:])
@@ -36,7 +35,7 @@ class Day5(Day):
         num_stacks = len(self.lines[bottom_idx - 1].replace(" ", ""))
         stacks = [[] for _ in range(num_stacks)]
 
-        for line in self.lines[bottom_idx - 2::-1]:
+        for line in self.lines[bottom_idx - 2 :: -1]:
             i = 1
             stack_idx = 0
             while i < len(line):

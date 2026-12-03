@@ -14,8 +14,8 @@ class Day16(Day):
             segments = line.split()
             name = segments[1]
             self.pressure[name] = int(segments[4].split("=")[1][:-1])
-            self.dests[name] = [s.replace(',', '') for s in segments[9:]]
-        self.costs = defaultdict(lambda: defaultdict(lambda: float('inf')))
+            self.dests[name] = [s.replace(",", "") for s in segments[9:]]
+        self.costs = defaultdict(lambda: defaultdict(lambda: float("inf")))
         # The Floyd-Warshall algorithm adapted from
         # https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm
         vertex_list = list(self.dests)
@@ -26,29 +26,34 @@ class Day16(Day):
         for k in vertex_list:
             for i in vertex_list:
                 for j in vertex_list:
-                    self.costs[i][j] = min(self.costs[i][j], self.costs[i][k] + self.costs[k][j])
-        self.active_valves = frozenset(valve for valve, p
-                                       in self.pressure.items() if p)
+                    self.costs[i][j] = min(
+                        self.costs[i][j], self.costs[i][k] + self.costs[k][j]
+                    )
+        self.active_valves = frozenset(valve for valve, p in self.pressure.items() if p)
 
     def part1(self):
         return self.dfs(30, self.active_valves)
 
     def part2(self):
         active_valves_list = list(self.active_valves)
-        return max(sum(self.dfs(26, frozenset(v for i, v
-                                              in enumerate(active_valves_list)
-                                              if a[i] == w))
-                       for w in range(2))
-                   for a in product(range(2), repeat=len(self.active_valves)))
+        return max(
+            sum(
+                self.dfs(
+                    26,
+                    frozenset(v for i, v in enumerate(active_valves_list) if a[i] == w),
+                )
+                for w in range(2)
+            )
+            for a in product(range(2), repeat=len(self.active_valves))
+        )
 
     @cache  # noqa: B019 - solver instances are short-lived
-    def dfs(self,
-            T: int,
-            active_valves: frozenset,
-            current_valve: str = 'AA'):
-        return max((new_T * self.pressure[v] + self.dfs(new_T,
-                                                        active_valves - {v},
-                                                        v)
-                    for v in active_valves
-                    if (new_T := T - self.costs[current_valve][v] - 1) > 0),
-                   default=0)
+    def dfs(self, T: int, active_valves: frozenset, current_valve: str = "AA"):
+        return max(
+            (
+                new_T * self.pressure[v] + self.dfs(new_T, active_valves - {v}, v)
+                for v in active_valves
+                if (new_T := T - self.costs[current_valve][v] - 1) > 0
+            ),
+            default=0,
+        )

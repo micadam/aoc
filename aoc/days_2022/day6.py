@@ -14,6 +14,6 @@ class Day6(Day):
     def __fin_n_unique(self, n):
         inp = self.lines[0]
         ans = n - 1
-        while len(set(inp[ans - n + 1:ans + 1])) < n:
+        while len(set(inp[ans - n + 1 : ans + 1])) < n:
             ans += 1
         return ans + 1

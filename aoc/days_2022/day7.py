@@ -51,9 +51,10 @@ class Directory(FileSystemObject):
 
     def add_child(self, object: FileSystemObject):
         if object.name in self.children:
-            assert isinstance(object, type(self.children[object.name])) \
-                and (isinstance(object, Directory)
-                     or object.size == self.children[object.name].size)
+            assert isinstance(object, type(self.children[object.name])) and (
+                isinstance(object, Directory)
+                or object.size == self.children[object.name].size
+            )
             return
         self.children[object.name] = object
 
@@ -108,8 +109,7 @@ class Day7(Day):
                     assert suffix in current_dir.children
                     current_dir = current_dir.children[suffix]
             elif line == "$ ls":
-                path_prefix = "/".join((*(d.name for d in dir_stack),
-                                        current_dir.name))
+                path_prefix = "/".join((*(d.name for d in dir_stack), current_dir.name))
             elif prefix == "dir":
                 current_dir.add_child(Directory(suffix, path_prefix))
             elif prefix.isnumeric():

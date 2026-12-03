@@ -5,10 +5,10 @@ from math import lcm
 from aoc.day import Day
 
 DIRS = {
-    1: '^',
-    1j: '<',
-    -1: 'v',
-    -1j: '>',
+    1: "^",
+    1j: "<",
+    -1: "v",
+    -1j: ">",
     0: None,
 }
 
@@ -30,10 +30,10 @@ class Day24(Day):
         self.max_row = int(max(i.real for i in self.grid))
         self.max_col = int(max(i.imag for i in self.grid))
         mod = lcm(self.max_row - 1, self.max_col - 1)
-        start_pos = next(k for k, v in self.grid.items()
-                         if k.real == 0 and v == '.')
-        end_pos = next(k for k, v in self.grid.items()
-                       if k.real == self.max_row and v == '.')
+        start_pos = next(k for k, v in self.grid.items() if k.real == 0 and v == ".")
+        end_pos = next(
+            k for k, v in self.grid.items() if k.real == self.max_row and v == "."
+        )
         q: deque[tuple[complex, int, int]] = deque([(start_pos, 0, 0)])
         visited = set(q)
         while q:
@@ -46,9 +46,12 @@ class Day24(Day):
                     points += 1
             for dpos in DIRS:
                 new_pos = pos + dpos
-                if new_pos in self.grid and self.grid[new_pos] != '#' \
-                        and self.__safe_at_time(new_pos, (t + 1) % mod) \
-                        and not (new_pos, (t + 1) % mod, points) in visited:
+                if (
+                    new_pos in self.grid
+                    and self.grid[new_pos] != "#"
+                    and self.__safe_at_time(new_pos, (t + 1) % mod)
+                    and not (new_pos, (t + 1) % mod, points) in visited
+                ):
                     visited.add((new_pos, (t + 1) % mod, points))
                     q.append((new_pos, t + 1, points))
         raise RuntimeError("Unsolvable.")

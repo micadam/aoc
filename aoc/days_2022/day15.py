@@ -12,8 +12,7 @@ class Day15(Day):
             sy = int(segments[3].split("=")[1][:-1])
             bx = int(segments[8].split("=")[1][:-1])
             by = int(segments[9].split("=")[1])
-            self.s.append(((sx, sy),
-                           abs(sx - bx) + abs(sy - by)))
+            self.s.append(((sx, sy), abs(sx - bx) + abs(sy - by)))
         self.s.sort()
 
     def part1(self):

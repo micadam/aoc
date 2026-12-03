@@ -20,16 +20,15 @@ class Monkey:
         assert description[4].startswith("If true: throw to monkey ")
         assert description[5].startswith("If false: throw to monkey ")
         assert not description[6]
-        self.items = list(map(int, description[1].split(maxsplit=2)[-1]
-                              .split(", ")))
+        self.items = list(map(int, description[1].split(maxsplit=2)[-1].split(", ")))
         op_segments = description[2].split()
-        self.operand1 = int(op_segments[3]) \
-            if op_segments[3].isdigit() \
-            else op_segments[3]
+        self.operand1 = (
+            int(op_segments[3]) if op_segments[3].isdigit() else op_segments[3]
+        )
         self.operation = OPS[op_segments[4]]
-        self.operand2 = int(op_segments[5]) \
-            if op_segments[5].isdigit() \
-            else op_segments[5]
+        self.operand2 = (
+            int(op_segments[5]) if op_segments[5].isdigit() else op_segments[5]
+        )
         self.test_val = int(description[3].split()[-1])
         self.true_monkey = int(description[4].split()[-1])
         self.false_monkey = int(description[5].split()[-1])
@@ -45,9 +44,9 @@ class Monkey:
             new = self.operation(operand1, operand2)
             if self.divide:
                 new = new // 3
-            addressee = self.true_monkey \
-                if not new % self.test_val \
-                else self.false_monkey
+            addressee = (
+                self.true_monkey if not new % self.test_val else self.false_monkey
+            )
             to_throw.append((new, addressee))
         self.items = []
         return to_throw
@@ -74,8 +73,7 @@ class Day11(Day):
     def __monkey_fun(self, num_rounds: int, divide: bool):
         monkeys: list[Monkey] = []
         for i in range(0, len(self.lines), 7):
-            monkeys.append(Monkey(self.lines[i:i + 7],
-                                  divide=divide))
+            monkeys.append(Monkey(self.lines[i : i + 7], divide=divide))
         lowest_common_multiple = lcm(*[m.test_val for m in monkeys])
         for i in range(num_rounds):
             for monkey in monkeys:

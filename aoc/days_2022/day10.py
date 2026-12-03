@@ -1,9 +1,6 @@
 from aoc.day import Day
 
-DURATION = {
-    "noop": 1,
-    "addx": 2
-}
+DURATION = {"noop": 1, "addx": 2}
 
 
 class Day10(Day):
@@ -42,7 +39,7 @@ class Day10(Day):
                 if (clock + i) > 0 and not (clock + i) % 40:
                     print()
                     clock -= 40
-                print('#' if abs(clock + i - X) <= 1 else '.', end="")
+                print("#" if abs(clock + i - X) <= 1 else ".", end="")
             clock += dur
             X += val
         print()

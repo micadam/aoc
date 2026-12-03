@@ -1,4 +1,3 @@
-
 from aoc.day import Day
 
 
@@ -10,7 +9,9 @@ class Day3(Day):
         ans = 0
         Y = len(self.lines)
         X = len(self.lines[0])
-        A_candidates = ((y1, x1) for y1 in range(Y) for x1 in range(X) if self.lines[y1][x1] == "#")
+        A_candidates = (
+            (y1, x1) for y1 in range(Y) for x1 in range(X) if self.lines[y1][x1] == "#"
+        )
         for y1, x1 in A_candidates:
             for x2 in range(x1 + 1, X):
                 x2_c = self.lines[y1][x2]
@@ -32,7 +33,9 @@ class Day3(Day):
         # I think that should be enough to deduplicate all square candidates
         # this means the first side should be going horizontally right,
         # or at worst diagonally right+down
-        A_candidates = ((y1, x1) for y1 in range(Y) for x1 in range(X) if self.lines[y1][x1] == "#")
+        A_candidates = (
+            (y1, x1) for y1 in range(Y) for x1 in range(X) if self.lines[y1][x1] == "#"
+        )
         for y1, x1 in A_candidates:
             if self.lines[y1][x1] != "#":
                 continue

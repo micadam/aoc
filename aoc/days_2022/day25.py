@@ -3,11 +3,11 @@ from math import floor, log
 from aoc.day import Day
 
 VALS = {
-    '2': 2,
-    '1': 1,
-    '0': 0,
-    '-': -1,
-    '=': -2,
+    "2": 2,
+    "1": 1,
+    "0": 0,
+    "-": -1,
+    "=": -2,
 }
 
 CHARS = {v: k for k, v in VALS.items()}

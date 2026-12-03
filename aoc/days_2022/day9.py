@@ -1,12 +1,7 @@
 from aoc.day import Day
 from aoc.util import Pos
 
-DIRS = {
-    'U': Pos(0, 1),
-    'D': Pos(0, -1),
-    'L': Pos(-1, 0),
-    'R': Pos(1, 0)
-}
+DIRS = {"U": Pos(0, 1), "D": Pos(0, -1), "L": Pos(-1, 0), "R": Pos(1, 0)}
 
 
 class Day9(Day):
@@ -30,7 +25,7 @@ class Day9(Day):
             for _ in range(amt):
                 rope[0] += dpos
                 for i in range(1, length):
-                    diff = rope[i-1] - rope[i]
+                    diff = rope[i - 1] - rope[i]
                     if max(abs(diff.x), abs(diff.y)) <= 1:
                         continue
                     rope[i] += diff.binary_dir()

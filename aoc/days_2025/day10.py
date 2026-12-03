@@ -34,9 +34,7 @@ class Day10(Day):
 
     def min_presses(self, line: str) -> int:
         final_state, line = line.split(maxsplit=1)
-        final_state = tuple(
-            c == "#" for c in final_state.strip("[]")
-        )
+        final_state = tuple(c == "#" for c in final_state.strip("[]"))
 
         buttons = [
             {int(segment) for segment in button.strip("()").split(",")}

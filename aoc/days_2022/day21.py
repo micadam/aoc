@@ -3,23 +3,18 @@ from typing import Literal
 
 from aoc.day import Day
 
-CMDS = {
-    '+': add,
-    '-': sub,
-    '*': mul,
-    '/': floordiv
-}
+CMDS = {"+": add, "-": sub, "*": mul, "/": floordiv}
 
 RV_CMDS = {
-    '+': sub,
-    '-': add,
-    '*': floordiv,
-    '/': mul,
-    '=': lambda a, b: a or b,
+    "+": sub,
+    "-": add,
+    "*": floordiv,
+    "/": mul,
+    "=": lambda a, b: a or b,
 }
 
 VALS_TYPE = dict[str, int | None]
-CMDS_TYPE = dict[str, tuple[str, Literal['+', '-', '*', '/'], str]]
+CMDS_TYPE = dict[str, tuple[str, Literal["+", "-", "*", "/"], str]]
 
 HUMN = "humn"
 ROOT = "root"
@@ -49,9 +44,9 @@ class Day21(Day):
                 cmds[monkey] = (op1, cmd, op2)
         return vals, cmds
 
-    def __get_val(self, monkey: str,
-                  vals: VALS_TYPE, cmds: CMDS_TYPE,
-                  accept_humn: bool = True) -> int | None:
+    def __get_val(
+        self, monkey: str, vals: VALS_TYPE, cmds: CMDS_TYPE, accept_humn: bool = True
+    ) -> int | None:
         if monkey == HUMN and not accept_humn:
             vals[monkey] = None
             return None
@@ -65,17 +60,18 @@ class Day21(Day):
             vals[monkey] = CMDS[cmd](val1, val2)
         return vals[monkey]
 
-    def __find_unk_val(self, parent_val: int | None, monkey: str,
-                       vals: VALS_TYPE, cmds: CMDS_TYPE) -> int:
+    def __find_unk_val(
+        self, parent_val: int | None, monkey: str, vals: VALS_TYPE, cmds: CMDS_TYPE
+    ) -> int:
         if monkey == HUMN:
             assert parent_val is not None
             return parent_val
         op1, cmd, op2 = cmds[monkey]
         if monkey == ROOT:
-            cmd = '='
+            cmd = "="
         val1 = self.__get_val(op1, vals, cmds, accept_humn=False)
         val2 = self.__get_val(op2, vals, cmds, accept_humn=False)
-        if cmd in ('-', '/') and val1 is not None:
+        if cmd in ("-", "/") and val1 is not None:
             new_parent_val = CMDS[cmd](val1, parent_val)
         elif val1 is not None:
             new_parent_val = RV_CMDS[cmd](parent_val, val1)

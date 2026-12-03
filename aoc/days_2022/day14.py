@@ -22,11 +22,13 @@ class Day14(Day):
             for pair in pairs:
                 nx, ny = map(int, pair.split(","))
                 if not nx - x:
-                    obstacles.update((x, py) for py
-                                     in range(min(ny, y), max(ny, y) + 1))
+                    obstacles.update(
+                        (x, py) for py in range(min(ny, y), max(ny, y) + 1)
+                    )
                 elif not ny - y:
-                    obstacles.update((px, y) for px
-                                     in range(min(nx, x), max(nx, x) + 1))
+                    obstacles.update(
+                        (px, y) for px in range(min(nx, x), max(nx, x) + 1)
+                    )
                 x, y = nx, ny
         max_y = max(y for _, y in obstacles)
         if floor:
@@ -43,9 +45,11 @@ class Day14(Day):
                         raise ValueError("Out of movement.")
                 dx, dy = DPS[idx]
                 nx, ny = x + dx, y + dy
-                if not (nx, ny) in grains and \
-                        not (nx, ny) in obstacles \
-                        and not (floor and ny == max_y):
+                if (
+                    not (nx, ny) in grains
+                    and not (nx, ny) in obstacles
+                    and not (floor and ny == max_y)
+                ):
                     if not (dx or dy):
                         grains.add((nx, ny))
                         still = True

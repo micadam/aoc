@@ -4,8 +4,8 @@ from aoc.day import Day
 
 ALL_DIRS = [-1, -1 + 1j, 1j, 1 + 1j, 1, 1 - 1j, -1j, -1 - 1j]
 CHECKS = [
-    (-1 - 1j,  -1, -1 + 1j),
-    (+1 - 1j,  +1, +1 + 1j),
+    (-1 - 1j, -1, -1 + 1j),
+    (+1 - 1j, +1, +1 + 1j),
     (-1 - 1j, -1j, +1 - 1j),
     (-1 + 1j, +1j, +1 + 1j),
 ]
@@ -23,9 +23,12 @@ class Day23(Day):
         max_row = int(max(i.real for i in elves))
         min_col = int(min(i.imag for i in elves))
         max_col = int(max(i.imag for i in elves))
-        return sum(1 for i in range(min_row, max_row + 1)
-                   for j in range(min_col, max_col + 1)
-                   if i + j * 1j not in elves)
+        return sum(
+            1
+            for i in range(min_row, max_row + 1)
+            for j in range(min_col, max_col + 1)
+            if i + j * 1j not in elves
+        )
 
     def part2(self):
         elves = self.__parse()
@@ -39,8 +42,12 @@ class Day23(Day):
         return i
 
     def __parse(self) -> set[complex]:
-        return {i + j*1j for i, line in enumerate(self.lines)
-                for j, c in enumerate(line) if c == '#'}
+        return {
+            i + j * 1j
+            for i, line in enumerate(self.lines)
+            for j, c in enumerate(line)
+            if c == "#"
+        }
 
     def __step(self, elves: set[complex], offset: int) -> set[complex]:
         new_elves = set()

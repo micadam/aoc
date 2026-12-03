@@ -1,0 +1,20 @@
+{
+  "languages": {
+    "Python": {
+      "language_servers": ["pyright", "ruff"],
+      "code_actions_on_format": {
+        "source.fixAll.ruff": true,
+        "source.organizeImports.ruff": true
+      },
+      "formatter": { "language_server": { "name": "ruff" } }
+    }
+  },
+  "lsp": {
+    "ruff": {
+      "binary": {
+        "path": "/Users/amchals/code/aoc/venv/bin/ruff",
+        "arguments": ["server"]
+      }
+    }
+  }
+}

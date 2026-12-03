@@ -1,4 +1,3 @@
-
 from aoc.day import Day
 
 from .day01 import Day1

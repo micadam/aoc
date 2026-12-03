@@ -1,4 +1,3 @@
-
 from aoc.day import Day
 
 from .day1 import Day1
@@ -55,4 +54,4 @@ DAYS: dict[int, type[Day]] = {
     25: Day25,
 }
 
-__all__ = ['DAYS']
+__all__ = ["DAYS"]
