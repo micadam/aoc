@@ -119,7 +119,7 @@ class Day6(Day):
         # just pick a corner as (0,0), and pick the x and y directions randomly,
         # we will fix them later
         grid = floodfill_with_coords(inp, corners[3], square_side)
-        # We need to know three things:
+        # We need to know four things:
         # 1) Are the horizontal/vertical directions oriented correctly?
         # 2) Is the horizontal direction inverted?
         # 3) Is the vertical direction inverted?
